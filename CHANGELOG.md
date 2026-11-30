@@ -6,11 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx&utm_medium=paddle-php-sdk) for information about changes to the Paddle Billing platform, the Paddle API, and other developer tools.
 
-## [Unreleased]
+## [1.21.0] - 2026-11-30
 
-### Fixed
+### Changed
 
-- Report filters now accept boolean values. Previously, reading a report or parsing a `report.created` or `report.updated` event with a boolean filter value, such as `is_npa_included`, threw a `TypeError`
+- `ReportFilter` `value` can now be a boolean, as well as an array or string, for report filters such as `is_npa_included`. Previously, reading a report or parsing a `report.created` or `report.updated` event with a boolean filter value threw a `TypeError`
 
 ## [1.20.0] - 2026-11-20
 
