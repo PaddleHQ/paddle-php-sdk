@@ -21,7 +21,11 @@ use Paddle\SDK\PaddleEnum;
  * @method static ReportFilterName CollectionMode()
  * @method static ReportFilterName CurrencyCode()
  * @method static ReportFilterName CustomerCountryCode()
+ * @method static ReportFilterName IsCustomerPresent()
+ * @method static ReportFilterName IsNpaIncluded()
+ * @method static ReportFilterName IsSuccessful()
  * @method static ReportFilterName Origin()
+ * @method static ReportFilterName PaymentAttemptCreatedAt()
  * @method static ReportFilterName PriceStatus()
  * @method static ReportFilterName PriceType()
  * @method static ReportFilterName PriceUpdatedAt()
@@ -46,7 +50,11 @@ final class ReportFilterName extends PaddleEnum
     private const CollectionMode = 'collection_mode';
     private const CurrencyCode = 'currency_code';
     private const CustomerCountryCode = 'customer_country_code';
+    private const IsCustomerPresent = 'is_customer_present';
+    private const IsNpaIncluded = 'is_npa_included';
+    private const IsSuccessful = 'is_successful';
     private const Origin = 'origin';
+    private const PaymentAttemptCreatedAt = 'payment_attempt_created_at';
     private const PriceStatus = 'price_status';
     private const PriceType = 'price_type';
     private const PriceUpdatedAt = 'price_updated_at';

@@ -1,0 +1,49 @@
+{
+    "data": {
+        "id": "rep_01hvgdpayq6kjzyk4hz5m02cpn",
+        "rows": null,
+        "type": "payment_attempts",
+        "status": "pending",
+        "filters": [
+            {
+                "name": "payment_attempt_created_at",
+                "operator": "gte",
+                "value": "2026-11-01T00:00:00Z"
+            },
+            {
+                "name": "payment_attempt_created_at",
+                "operator": "lt",
+                "value": "2026-12-01T00:00:00Z"
+            },
+            {
+                "name": "customer_country_code",
+                "operator": null,
+                "value": [
+                    "US",
+                    "GB"
+                ]
+            },
+            {
+                "name": "is_npa_included",
+                "operator": null,
+                "value": true
+            },
+            {
+                "name": "is_customer_present",
+                "operator": null,
+                "value": false
+            },
+            {
+                "name": "is_successful",
+                "operator": null,
+                "value": true
+            }
+        ],
+        "created_at": "2024-04-15T08:24:03.799Z",
+        "expires_at": null,
+        "updated_at": "2024-04-15T08:24:03.799Z"
+    },
+    "meta": {
+        "request_id": "70d20619-e988-41ce-81f3-0c1a6a6136e2"
+    }
+}

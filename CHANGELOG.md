@@ -8,6 +8,12 @@ Check our main [developer changelog](https://developer.paddle.com/?utm_source=dx
 
 ## [1.21.0] - 2026-11-30
 
+### Added
+
+- Added support for the payment attempts report. Create one with `Client->reports->create()` using `CreateReport` with `ReportType::PaymentAttempts()`, and filter it with `ReportFilter`
+- Added `payment_attempts` to `ReportType`
+- Added `payment_attempt_created_at`, `is_npa_included`, `is_customer_present` and `is_successful` to `ReportFilterName`
+
 ### Changed
 
 - `ReportFilter` `value` can now be a boolean, as well as an array or string, for report filters such as `is_npa_included`. Previously, reading a report or parsing a `report.created` or `report.updated` event with a boolean filter value threw a `TypeError`

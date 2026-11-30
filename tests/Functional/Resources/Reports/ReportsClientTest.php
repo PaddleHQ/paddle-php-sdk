@@ -185,6 +185,42 @@ class ReportsClientTest extends TestCase
             self::readRawJsonFixture('request/create_subscriptions_with_filters'),
         ];
 
+        yield 'Create payment attempts report' => [
+            new CreateReport(
+                type: ReportType::PaymentAttempts(),
+            ),
+            new Response(201, body: self::readRawJsonFixture('response/payment_attempts_entity')),
+            self::readRawJsonFixture('request/create_payment_attempts'),
+        ];
+
+        yield 'Create payment attempts report with filters' => [
+            new CreateReport(
+                type: ReportType::PaymentAttempts(),
+                filters: [
+                    new ReportFilter(
+                        name: ReportFilterName::PaymentAttemptCreatedAt(),
+                        operator: ReportFilterOperator::Gte(),
+                        value: '2026-11-01T00:00:00Z',
+                    ),
+                    new ReportFilter(
+                        name: ReportFilterName::PaymentAttemptCreatedAt(),
+                        operator: ReportFilterOperator::Lt(),
+                        value: '2026-12-01T00:00:00Z',
+                    ),
+                    new ReportFilter(
+                        name: ReportFilterName::CustomerCountryCode(),
+                        operator: null,
+                        value: ['US', 'GB'],
+                    ),
+                    new ReportFilter(name: ReportFilterName::IsNpaIncluded(), operator: null, value: true),
+                    new ReportFilter(name: ReportFilterName::IsCustomerPresent(), operator: null, value: false),
+                    new ReportFilter(name: ReportFilterName::IsSuccessful(), operator: null, value: true),
+                ],
+            ),
+            new Response(201, body: self::readRawJsonFixture('response/payment_attempts_entity')),
+            self::readRawJsonFixture('request/create_payment_attempts_with_filters'),
+        ];
+
         yield 'Create balance report' => [
             new CreateReport(
                 type: ReportType::Balance(),
@@ -260,6 +296,35 @@ class ReportsClientTest extends TestCase
             sprintf('%s/reports/rep_01hhq4c3b03g3x2kpkj8aecjv6', Environment::SANDBOX->baseUrl()),
             urldecode((string) $request->getUri()),
         );
+    }
+
+    /** @test */
+    public function get_parses_payment_attempts_report(): void
+    {
+        $this->mockClient->addResponse(new Response(200, body: self::readRawJsonFixture('response/payment_attempts_entity')));
+        $report = $this->client->reports->get('rep_01hvgdpayq6kjzyk4hz5m02cpn');
+
+        self::assertSame(ReportType::PaymentAttempts()->getValue(), $report->type->getValue());
+        self::assertTrue($report->type->isKnown());
+        self::assertCount(6, $report->filters);
+        self::assertTrue($report->filters[3]->name->isKnown());
+        self::assertTrue($report->filters[3]->value);
+        self::assertFalse($report->filters[4]->value);
+    }
+
+    /** @test */
+    public function list_parses_payment_attempts_report(): void
+    {
+        $entity = json_decode(self::readRawJsonFixture('response/payment_attempts_entity'), true, 512, JSON_THROW_ON_ERROR)['data'];
+        $body = json_encode(['data' => [$entity], 'meta' => ['request_id' => 'x', 'pagination' => ['per_page' => 50, 'next' => 'https://api.paddle.com/reports', 'has_more' => false, 'estimated_total' => 1]]], JSON_THROW_ON_ERROR);
+        $this->mockClient->addResponse(new Response(200, body: $body));
+        $reports = $this->client->reports->list();
+
+        $items = iterator_to_array($reports, false);
+        self::assertCount(1, $items);
+        self::assertTrue($items[0]->type->isKnown());
+        self::assertSame(['US', 'GB'], $items[0]->filters[2]->value);
+        self::assertTrue($items[0]->filters[3]->value);
     }
 
     /** @test */
