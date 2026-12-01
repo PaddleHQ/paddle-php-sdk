@@ -24,6 +24,7 @@ use Paddle\SDK\PaddleEnum;
  * @method static ReportType PayoutReconciliation()
  * @method static ReportType Checkouts()
  * @method static ReportType Subscriptions()
+ * @method static ReportType PaymentAttempts()
  */
 final class ReportType extends PaddleEnum
 {
@@ -37,4 +38,5 @@ final class ReportType extends PaddleEnum
     private const PayoutReconciliation = 'payout_reconciliation';
     private const Checkouts = 'checkouts';
     private const Subscriptions = 'subscriptions';
+    private const PaymentAttempts = 'payment_attempts';
 }

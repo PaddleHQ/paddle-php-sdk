@@ -16,7 +16,7 @@ class ReportFilter
     public function __construct(
         public ReportFilterName $name,
         public ReportFilterOperator|null $operator,
-        public array|string $value,
+        public array|string|bool $value,
     ) {
     }
 

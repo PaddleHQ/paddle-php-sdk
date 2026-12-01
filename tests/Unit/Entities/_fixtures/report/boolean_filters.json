@@ -1,0 +1,36 @@
+{
+    "id": "rep_01hvgdpayq6kjzyk4hz5m02cpn",
+    "rows": null,
+    "type": "payment_attempts",
+    "status": "pending",
+    "filters": [
+        {
+            "name": "is_npa_included",
+            "operator": null,
+            "value": true
+        },
+        {
+            "name": "is_customer_present",
+            "operator": null,
+            "value": false
+        },
+        {
+            "name": "is_successful",
+            "operator": null,
+            "value": true
+        },
+        {
+            "name": "status",
+            "operator": null,
+            "value": ["completed", "billed"]
+        },
+        {
+            "name": "updated_at",
+            "operator": "lt",
+            "value": "2024-04-15"
+        }
+    ],
+    "created_at": "2024-04-15T08:24:03.799Z",
+    "expires_at": null,
+    "updated_at": "2024-04-15T08:24:03.799Z"
+}
