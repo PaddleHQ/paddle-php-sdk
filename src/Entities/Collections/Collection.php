@@ -46,23 +46,19 @@ abstract class Collection implements \Iterator
 
     public function valid(): bool
     {
-        $loaded = isset($this->items[$this->pointer]);
+        while (! isset($this->items[$this->pointer])) {
+            if (! $this->paginator?->hasMore()) {
+                return false;
+            }
 
-        if ($loaded) {
-            return true;
-        }
-
-        if ($this->paginator?->hasMore()) {
             $collection = $this->paginator->nextPage();
 
             $this->rewind();
             $this->items = $collection->items;
             $this->paginator = $collection->paginator;
-
-            return true;
         }
 
-        return false;
+        return true;
     }
 
     public function rewind(): void
